@@ -1,5 +1,6 @@
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
+import { ShoppingCart } from "lucide-react";
 import { CartContext } from "../context/cartContextObject.js";
 
 export default function Cart() {
@@ -9,7 +10,9 @@ export default function Cart() {
 
   return (
     <aside className="cart">
-      <h2>🛒 Tu carrito <span className="badge">{count}</span></h2>
+      <h2>
+        <ShoppingCart size={22} strokeWidth={2.25} className="cart-icon" aria-hidden="true" />
+        Tu carrito <span className="badge">{count}</span></h2>
 
       {items.length === 0 ? (
         <p className="muted">Aún no has añadido libros.</p>

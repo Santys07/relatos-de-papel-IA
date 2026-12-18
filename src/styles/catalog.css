@@ -53,8 +53,8 @@
   border-color: var(--gold);
   box-shadow: 0 0 0 4px rgba(217, 164, 65, .18), 0 6px 18px rgba(60, 35, 15, .08);
 }
-.search-icon { font-size: 15px; opacity: .55; transition: opacity .2s; }
-.search:focus-within .search-icon { opacity: 1; }
+.search-icon { flex: none; color: var(--muted); transition: color .2s, transform .2s; }
+.search:focus-within .search-icon { color: var(--gold); transform: scale(1.08); }
 .search input { color: var(--ink); }
 .search input::placeholder { color: var(--muted); opacity: .8; }
 

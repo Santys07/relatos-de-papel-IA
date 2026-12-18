@@ -78,6 +78,7 @@ code { background: var(--paper-2); padding: 2px 6px; border-radius: 6px; }
 .cart { position: sticky; top: 90px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 20px; box-shadow: var(--shadow); }
 .cart h2 { font-size: 20px; display: flex; align-items: center; gap: 8px; }
+.cart-icon { flex: none; color: var(--gold); }
 .cart-list { list-style: none; padding: 0; margin: 0 0 12px; max-height: 50vh; overflow: auto; }
 .cart-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); animation: pop .3s ease; }
 @keyframes pop { from { opacity: 0; transform: translateX(12px); } }
