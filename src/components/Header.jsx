@@ -1,8 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { LogOut, ShoppingCart } from "lucide-react";
 import { useAuth } from "../hooks/useAuth.js";
+import { CartContext } from "../context/cartContextObject.js";
 import logo from "../assets/images/logo-relatos-de-papel.png";
+
 
 // private: solo se muestra si el usuario inició sesión
 // guestOnly:solo se muestra si NO hay sesión
@@ -12,12 +14,14 @@ const NAV_LINKS = [
     { to: "/login", label: "Login", guestOnly: true },
 ];
 
+
 export default function Header() {
     const [open, setOpen] = useState(false);
     const { pathname } = useLocation();
 
     const navigate = useNavigate();
     const { usuario, logout } = useAuth();
+    const { count } = useContext(CartContext);
     const isLoggedIn = Boolean(usuario);
 
     function handleLogout() {
@@ -67,6 +71,7 @@ export default function Header() {
                 )}
                 <NavLink to="/checkout" className="nav-cart" aria-label="Carrito" title="Carrito" end>
                     <ShoppingCart size={24} aria-hidden="true" />
+                    <span className="badge">{count}</span>
                 </NavLink>
             </nav>
         </header>

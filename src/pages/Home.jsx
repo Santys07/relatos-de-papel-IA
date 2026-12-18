@@ -1,27 +1,31 @@
 import { useBookSearch } from "../hooks/useBookSearch.js";
 import { useState } from "react";
 import BookCard from "../components/BookCard.jsx";
+import Cart from "../components/Cart.jsx";
 
 export default function Home() {
   const [query, setQuery] = useState("");
   const { results, loading } = useBookSearch(query);
 
   return (
-    <div>
-      <h1>Catálogo</h1>
-      <div className="search">
+    <div className="with-cart">
+      <section>
+        <h1>Catálogo</h1>
+        <div className="search">
 
-        <span className="search-icon">🔍</span>
+          <span className="search-icon">🔍</span>
 
-        <input type="search" placeholder="Busca por título..."
-          value={query} onChange={(e) => setQuery(e.target.value)} />
-      </div>
-      {loading && <p>Cargando...</p>}
-      <div className="grid">
-        {results.map((b) => (
-          <BookCard key={b.id} book={b} />
-        ))}
-      </div>
+          <input type="search" placeholder="Busca por título..."
+            value={query} onChange={(e) => setQuery(e.target.value)} />
+        </div>
+        {loading && <p>Cargando...</p>}
+        <div className="grid">
+          {results.map((b) => (
+            <BookCard key={b.id} book={b} />
+          ))}
+        </div>
+      </section>
+      <Cart />
     </div>
 
   );
