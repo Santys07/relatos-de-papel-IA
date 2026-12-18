@@ -1,12 +1,9 @@
-// src/pages/Settings.jsx
-// Vista de configuración (ruta "/profile/configuracion"): datos del usuario con sesión iniciada.
 import { Navigate } from "react-router-dom";
 import { CalendarDays, Mail, MapPin, Phone, User } from "lucide-react";
 import { useAuth } from "../hooks/useAuth.js";
 import { formatoFecha, parseFecha } from "../utils/format.js";
 import "../styles/settings.css";
 
-// "Natalia Monsalve" -> "NM"
 function iniciales(nombre = "") {
   return nombre
     .split(" ")

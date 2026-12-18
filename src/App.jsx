@@ -20,7 +20,7 @@ export default function App() {
         <Route path="/book/:id" element={<BookDetail />} />
         <Route path="/login" element={<Login />} />
 
-        {/* Protegidas: requieren sesión */}
+        {/* Protegidas*/}
         <Route element={<ProtectedRoute />}>
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/profile" element={<Profile />} />
@@ -29,7 +29,7 @@ export default function App() {
         </Route>
       </Route>
 
-      {/* Cualquier otra ruta vuelve a la portada */}
+      {/* Cualquier otra vuelve a landing */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

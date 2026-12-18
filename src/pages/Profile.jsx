@@ -1,5 +1,3 @@
-// src/pages/Profile.jsx
-// Vista de perfil (ruta protegida "/profile"): datos del usuario y sus últimos 5 pedidos.
 import { useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { LogOut } from "lucide-react";

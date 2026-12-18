@@ -1,5 +1,3 @@
-// src/pages/OrderHistory.jsx
-// Vista de historial (ruta "/profile/historial"): todos los pedidos del usuario.
 import { useMemo } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { CheckCircle2, Clock, PackageOpen, Truck, XCircle } from "lucide-react";
@@ -21,7 +19,6 @@ export default function OrderHistory() {
   const { usuario } = useAuth();
   const userId = usuario?.id;
 
-  // Más reciente primero
   const pedidosOrdenados = useMemo(() => {
     const pedidos = initialOrders[userId] ?? [];
     return [...pedidos]

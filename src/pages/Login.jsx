@@ -1,5 +1,3 @@
-// src/pages/Login.jsx
-// Vista de inicio de sesión (ruta "/login"). Autenticación simulada vía AuthContext.
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth.js";
@@ -18,7 +16,6 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  // Si ya hay sesión, no tiene sentido mostrar el formulario
   if (usuario) return <Navigate to={RUTA_PERFIL} replace />;
 
   function handleSubmit(e) {

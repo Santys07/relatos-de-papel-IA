@@ -1,5 +1,3 @@
-// src/pages/Checkout.jsx
-// Vista de checkout (ruta protegida "/checkout"): resumen del carrito y confirmación del pedido.
 import { useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { CartContext } from "../context/cartContextObject.js";
@@ -9,9 +7,7 @@ export default function Checkout() {
   const { items, count, total, clearCart, decreaseQty, addToCart } = useContext(CartContext);
   const navigate = useNavigate();
 
-  function handleConfirm() {
-    // Orden exigido por el enunciado: alert -> vaciar carrito -> volver a home
-    window.alert(`¡Pedido realizado con éxito! Total: ${formatPrice(total)}`);
+  function handleConfirm() {window.alert(`¡Pedido realizado con éxito! Total: ${formatPrice(total)}`);
     clearCart();
     navigate("/home", { replace: true });
   }

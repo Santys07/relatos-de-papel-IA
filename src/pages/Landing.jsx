@@ -1,5 +1,3 @@
-// src/pages/Landing.jsx
-// Vista de presentación de la tienda (ruta "/").
 import { useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { books, getFeaturedBooks } from "../data/books.js";
