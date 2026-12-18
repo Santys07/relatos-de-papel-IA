@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import Landing from "./pages/Landing.jsx";
 import Home from "./pages/Home.jsx";
+import Profile from "./pages/Profile.jsx";
 import Header from "./components/Header.jsx";
 
 export default function App() {
@@ -10,7 +11,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/home" element={<Home />} />
-       
+        <Route path="/profile" element={<Profile />} />
       </Routes>
     </>
   );

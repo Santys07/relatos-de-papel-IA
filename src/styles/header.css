@@ -1,0 +1,39 @@
+/* Header: barra superior con logo y navegación */
+.header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+  padding: 14px max(16px, calc((100% - 1200px) / 2)); background: rgba(247, 241, 230, .85);
+  backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+
+/* Logo */
+.brand { font: 700 22px "Playfair Display", serif; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.brand-logo { height: 48px; width: auto; display: block; }
+
+/* Navegación */
+.nav { display: flex; align-items: center; gap: 18px; }
+.nav a:not(.btn) { color: var(--ink); font-weight: 500; padding: 6px 2px; border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s; }
+.nav a:not(.btn):hover { color: var(--wine); }
+.nav a.active:not(.btn) { border-color: var(--gold); color: var(--wine); }
+
+/* Icono del carrito */
+.nav a.nav-cart { display: inline-flex; align-items: center; }
+.nav-cart svg { display: block; }
+
+/* Foco visible al navegar con teclado */
+.nav a:focus-visible, .brand:focus-visible, .nav-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+
+/* Botón del menú móvil (oculto en pantallas grandes) */
+.nav-toggle { display: none; background: transparent; border: 1px solid var(--line); border-radius: 10px;
+  width: 40px; height: 40px; font-size: 20px; color: var(--ink); cursor: pointer; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .nav { gap: 10px; font-size: 14px; }
+}
+@media (max-width: 600px) {
+  .header { flex-wrap: wrap; }
+  .nav-toggle { display: grid; place-items: center; }
+  .nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding-top: 10px; }
+  .nav.open { display: flex; }
+  .nav a:not(.btn) { padding: 12px 4px; border-bottom: 1px solid var(--line); }
+  .nav a.active:not(.btn) { border-color: var(--line); border-left: 3px solid var(--gold); padding-left: 10px; }
+}
