@@ -9,7 +9,6 @@ const NAV_LINKS = [
     { to: "/home", label: "Tienda" },
     { to: "/profile", label: "Mi perfil", private: true },
     { to: "/login", label: "Login", guestOnly: true },
-    { to: "/registro", label: "Registro", guestOnly: true },
 ];
 
 export default function Header() {
