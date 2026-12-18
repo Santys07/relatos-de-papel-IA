@@ -1,9 +1,12 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { getBookById } from "../data/books.js";
+import { books, getBookById, getFeaturedBooks } from "../data/books.js";
 import { useContext } from "react";
 import { CartContext } from "../context/cartContextObject.js";
 import Cart from "../components/Cart.jsx";
+import FeaturedBooks from "../components/FeaturedBooks.jsx";
+
+const FEATURED_COUNT = 3;
 
 export default function BookDetail() {
   const { id } = useParams();
@@ -17,6 +20,8 @@ export default function BookDetail() {
       </main>
     );
   }
+
+  const featured = getFeaturedBooks(books, FEATURED_COUNT);
 
 
   return (
@@ -47,6 +52,8 @@ export default function BookDetail() {
             </div>
           </div>
         </div>
+        {/* 5. Destacados */}
+        <FeaturedBooks books={featured} />
       </section>
       <Cart />
     </div>

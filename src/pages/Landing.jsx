@@ -2,7 +2,7 @@
 // Vista de presentación de la tienda (ruta "/").
 import { useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { books } from "../data/books.js";
+import { books, getFeaturedBooks } from "../data/books.js";
 import HeroSection from "../components/HeroSection.jsx";
 import AdvantagesSection from "../components/AdvantagesSection.jsx";
 import CategorySection from "../components/CategorySection.jsx";
@@ -12,14 +12,9 @@ import "../styles/landing.css";
 
 const STORE_PATH = "/home";
 
-const FEATURED_COUNT = 4;
+const FEATURED_COUNT = 5;
 const CATEGORY_COUNT = 6;
 const HERO_COVERS = 3;
-
-// Libros mejor valorados.
-function getFeaturedBooks(list, limit) {
-  return [...list].sort((a, b) => b.rating - a.rating).slice(0, limit);
-}
 
 export default function Landing() {
   const navigate = useNavigate();

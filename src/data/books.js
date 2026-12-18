@@ -43,3 +43,8 @@ export function fetchBooks(delay = 400) {
 export function getBookById(id) {
   return books.find((b) => b.id === id);
 }
+
+// Libros mejor valorados.
+export function getFeaturedBooks(list, limit) {
+  return [...list].sort((a, b) => b.rating - a.rating).slice(0, limit);
+}
