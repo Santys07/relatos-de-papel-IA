@@ -11,7 +11,6 @@ import FeaturedBooks from "../components/FeaturedBooks.jsx";
 import "../styles/landing.css";
 
 const STORE_PATH = "/home";
-const LOGIN_PATH = "/login";
 
 const FEATURED_COUNT = 4;
 const CATEGORY_COUNT = 6;
@@ -25,7 +24,6 @@ function getFeaturedBooks(list, limit) {
 export default function Landing() {
   const navigate = useNavigate();
   const goToStore = () => navigate(STORE_PATH);
-  const goToLogin = () => navigate(LOGIN_PATH);
 
   const featured = getFeaturedBooks(books, FEATURED_COUNT);
 
@@ -33,7 +31,7 @@ export default function Landing() {
   return (
     <div className="landing">
       {/* 1. Hero */}
-      <HeroSection books={featured.slice(0, HERO_COVERS)} onExplore={goToStore} onLogin={goToLogin} />
+      <HeroSection books={featured.slice(0, HERO_COVERS)} onExplore={goToStore} />
 
       {/* 2. Ventajas */}
       <AdvantagesSection />
@@ -47,16 +45,13 @@ export default function Landing() {
       {/* 5. Destacados */}
       <FeaturedBooks books={featured} />
 
-      {/* 6. Llamada a la acción final (el pie general lo pone Layout) */}
+      {}
       <section className="landing-footer">
         <h2 className="landing-footer__title">Tu próxima historia te está esperando</h2>
         <p>Entra a la tienda y descubre todo el catálogo de Relatos de papel.</p>
         <div className="btn-row">
           <button type="button" className="btn btn-primary btn-lg" onClick={goToStore}>
             Ir a la tienda <ArrowRight size={18} aria-hidden="true" />
-          </button>
-          <button type="button" className="btn btn-ghost btn-lg" onClick={goToLogin}>
-            Iniciar sesión
           </button>
         </div>
       </section>
