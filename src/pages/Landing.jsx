@@ -10,7 +10,7 @@ import PromoSection from "../components/PromoSection.jsx";
 import FeaturedBooks from "../components/FeaturedBooks.jsx";
 import "../styles/landing.css";
 
-const STORE_PATH = "/inicio";
+const STORE_PATH = "/home";
 const LOGIN_PATH = "/login";
 
 const FEATURED_COUNT = 4;
