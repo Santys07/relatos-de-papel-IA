@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 import { getBookById } from "../data/books.js";
 import { useContext } from "react";
 import { CartContext } from "../context/cartContextObject.js";
@@ -21,6 +22,10 @@ export default function BookDetail() {
   return (
     <div className="app-main with-cart">
       <section>
+        <Link to="/home" className="back">
+          <ArrowLeft size={18} aria-hidden="true" /> Volver al catálogo
+        </Link>
+
         <div className="detail">
 
           <div className="cover cover-lg" style={{ "--cover": book.color }}>
