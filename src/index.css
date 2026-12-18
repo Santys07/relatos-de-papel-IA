@@ -30,6 +30,7 @@ a { color: var(--wine); text-decoration: none; }
 code { background: var(--paper-2); padding: 2px 6px; border-radius: 6px; }
 .muted { color: var(--muted); }
 .app { min-height: 100vh; display: flex; flex-direction: column; }
+.app-content { flex: 1; }
 .app-main { flex: 1; width: min(1200px, 100% - 32px); margin: 0 auto; padding: 28px 0 48px; }
 
 /* Botones */
@@ -42,10 +43,9 @@ code { background: var(--paper-2); padding: 2px 6px; border-radius: 6px; }
 .btn-lg { padding: 14px 26px; font-size: 16px; }
 .btn-block { width: 100%; }
 
-/* Badge y footer */
+/* Badge */
 .badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
   background: var(--gold); color: var(--ink); font: 700 12px "Inter"; }
-.footer { text-align: center; padding: 20px; color: var(--muted); border-top: 1px solid var(--line); font-size: 14px; }
 
 /* Landing */
 .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; min-height: 60vh; }
@@ -96,8 +96,9 @@ code { background: var(--paper-2); padding: 2px 6px; border-radius: 6px; }
 .search-count { font-size: 13px; color: var(--muted); }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 22px; }
-.card { background: var(--card); border-radius: var(--radius); padding: 12px; border: 1px solid var(--line); cursor: pointer;
+.card { display: block; color: inherit; background: var(--card); border-radius: var(--radius); padding: 12px; border: 1px solid var(--line); cursor: pointer;
   transition: transform .2s, box-shadow .2s; animation: fadeUp .4s ease both; }
+.card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .card:hover, .card:focus { transform: translateY(-6px) rotate(-.5deg); box-shadow: var(--shadow); outline: 0; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } }
 .card-body h3 { font-size: 16px; margin: 10px 0 2px; }

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth.js";
 import { users } from "../data/users.js";
-import "./Login.css";
+import "../styles/login.css";
 
 const RUTA_PERFIL = "/profile";
 const RUTA_TIENDA = "/home";

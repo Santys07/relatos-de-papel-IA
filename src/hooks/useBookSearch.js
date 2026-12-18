@@ -6,14 +6,20 @@ export function useBookSearch(query) {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        let activo = true;
         fetchBooks().then((data) => {
+            
+            if (!activo) return;
             setAllBooks(data);
             setLoading(false);
         });
+        
+        return () => {
+            activo = false;
+        };
     }, []);
 
-    const results = allBooks.filter((b) =>
-        b.title.toLowerCase().includes(query.toLowerCase())
-    );
+    const texto = query.trim().toLowerCase();
+    const results = allBooks.filter((b) => b.title.toLowerCase().includes(texto));
     return { results, loading };
 }

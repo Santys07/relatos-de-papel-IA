@@ -1,0 +1,32 @@
+/* Footer: pie de página con marca, enlaces y contacto.
+   Usa las variables de :root definidas en src/index.css. */
+
+.footer { background: var(--paper-2); color: var(--ink); border-top: 3px solid var(--wine); margin-top: 72px; font-size: 15px; }
+
+.footer-inner { width: min(1200px, 100% - 32px); margin: 0 auto; padding: 48px 0 32px;
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+
+/* Marca */
+/* multiply funde el fondo blanco del PNG con el color del footer */
+.footer-logo { height: 56px; width: auto; display: block; margin-bottom: 14px; mix-blend-mode: multiply; }
+.footer-brand p { margin: 0; max-width: 320px; color: var(--muted); line-height: 1.6; }
+
+/* Columnas */
+.footer-col h2 { font-size: 18px; color: var(--wine); margin-bottom: 14px; }
+.footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.footer-col li { display: flex; align-items: center; gap: 8px; }
+.footer-col li svg { color: var(--wine); flex: none; }
+.footer-col a { color: var(--ink); transition: color .15s; }
+.footer-col a:hover { color: var(--wine); }
+
+/* Foco visible al navegar con teclado */
+.footer a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+
+/* Línea inferior */
+.footer-bottom { margin: 0; padding: 18px 16px; text-align: center; font-size: 13px;
+  border-top: 1px solid var(--line); color: var(--muted); }
+
+/* Responsive */
+@media (max-width: 700px) {
+  .footer-inner { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; }
+}
