@@ -2,6 +2,9 @@
    Componentes de interfaz reutilizables en todas las páginas.
    Usa las variables de :root definidas en src/index.css. */
 
+@import "./catalog.css";
+@import "./book-detail.css";
+
 /* ---------- Botones (complementan .btn de index.css) ---------- */
 .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .btn-ghost:hover { background: var(--wine); color: #fff; }
