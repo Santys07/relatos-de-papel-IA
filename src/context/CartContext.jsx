@@ -20,7 +20,7 @@ export function CartProvider({ children }) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   }, [items]);
 
-  
+
   function addToCart(book) {
     setItems((prev) => {
       const existe = prev.find((i) => i.id === book.id);
@@ -31,22 +31,29 @@ export function CartProvider({ children }) {
     });
   }
 
-  
+
   function removeFromCart(id) {
     setItems((prev) => prev.filter((i) => i.id !== id));
   }
 
-  
+
   function clearCart() {
     setItems([]);
   }
 
-  
+  function decreaseQty(id) {
+    setItems((prev) =>
+      prev
+        .map((i) => (i.id === id ? { ...i, qty: i.qty - 1 } : i))
+        .filter((i) => i.qty > 0)
+    );
+  }
+
   const count = items.reduce((suma, i) => suma + i.qty, 0);
   const total = items.reduce((suma, i) => suma + i.price * i.qty, 0);
 
   return (
-    <CartContext.Provider value={{ items, count, total, addToCart, removeFromCart, clearCart }}>
+    <CartContext.Provider value={{ items, count, total, addToCart, removeFromCart, clearCart, decreaseQty  }}>
       {children}
     </CartContext.Provider>
   );

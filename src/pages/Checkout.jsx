@@ -6,7 +6,7 @@ import { CartContext } from "../context/cartContextObject.js";
 import { formatPrice } from "../utils/format.js";
 
 export default function Checkout() {
-  const { items, count, total, clearCart } = useContext(CartContext);
+  const { items, count, total, clearCart, decreaseQty, addToCart } = useContext(CartContext);
   const navigate = useNavigate();
 
   function handleConfirm() {
@@ -49,7 +49,13 @@ export default function Checkout() {
                   <br />
                   <small className="muted">{item.author}</small>
                 </td>
-                <td>{item.qty}</td>
+                <td>
+                  <div className="qty">
+                    <button type="button" onClick={() => decreaseQty(item.id)}>−</button>
+                    <span>{item.qty}</span>
+                    <button type="button" onClick={() => addToCart(item)}>+</button>
+                  </div>
+                </td>
                 <td>{formatPrice(item.price)}</td>
                 <td>{formatPrice(item.price * item.qty)}</td>
               </tr>
