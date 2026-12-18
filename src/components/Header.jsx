@@ -4,8 +4,8 @@ import { LogOut, ShoppingCart } from "lucide-react";
 import { useAuth } from "../hooks/useAuth.js";
 import logo from "../assets/images/logo-relatos-de-papel.png";
 
-// private: true   → solo se muestra si el usuario inició sesión
-// guestOnly: true → solo se muestra si NO hay sesión
+// private: solo se muestra si el usuario inició sesión
+// guestOnly:solo se muestra si NO hay sesión
 const NAV_LINKS = [
     { to: "/home", label: "Tienda" },
     { to: "/profile", label: "Mi perfil", private: true },

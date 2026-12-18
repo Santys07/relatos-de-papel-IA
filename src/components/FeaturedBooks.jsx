@@ -1,4 +1,3 @@
-// src/components/FeaturedBooks.jsx
 // Sección "Libros destacados": muestra los libros recibidos.
 const formatPrice = (value) => `$${value.toFixed(2)}`;
 

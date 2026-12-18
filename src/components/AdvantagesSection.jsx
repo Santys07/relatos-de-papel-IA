@@ -1,4 +1,3 @@
-// src/components/AdvantagesSection.jsx
 // Sección "¿Por qué comprar con nosotros?": ventajas de la tienda.
 import { Library, RotateCcw, ShieldCheck, Truck } from "lucide-react";
 

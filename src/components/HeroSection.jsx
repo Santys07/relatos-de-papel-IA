@@ -1,5 +1,3 @@
-// src/components/HeroSection.jsx
-// Sección "Librería en línea": presentación principal con portadas apiladas.
 import { ArrowRight, BookOpen } from "lucide-react";
 
 export default function HeroSection({ books, onExplore }) {

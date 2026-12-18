@@ -1,5 +1,4 @@
-// src/components/CategorySection.jsx
-// Sección "Explora por categoría": muestra los géneros con más títulos.
+// Sección "Explora por categoría"
 import {
   BookOpen,
   Brain,
