@@ -10,8 +10,13 @@
   --card: #fffaf2;
   --line: #e2d5bf;
   --ok: #2f7d4f;
+  --gold-soft: #f6e7c4;
   --shadow: 0 10px 30px rgba(60, 35, 15, 0.12);
+  --shadow-hover: 0 16px 40px rgba(60, 35, 15, 0.2);
   --radius: 14px;
+  --radius-lg: 28px;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
   font-family: "Inter", system-ui, sans-serif;
   color: var(--ink);
   background: var(--paper);
