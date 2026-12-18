@@ -1,0 +1,152 @@
+/* src/pages/Login.css
+   Estilos de la vista de login ("/login").
+   Las variables reutilizan la paleta global de index.css para mantener la línea de la landing. */
+
+:root {
+  --login-bg: var(--paper);
+  --login-card: var(--card);
+  --login-border: var(--line);
+  --login-text: var(--ink);
+  --login-muted: var(--muted);
+  --login-accent: var(--wine);
+  --login-accent-hover: var(--wine-2);
+  --login-focus: var(--gold);
+  --login-highlight: var(--gold-soft);
+  --login-error-text: #8a1f1f;
+  --login-error-bg: #fbe6e2;
+  --login-radius: var(--radius);
+  --login-radius-lg: var(--radius-lg);
+  --login-shadow: var(--shadow);
+}
+
+/* Contenedor: centra la tarjeta en el espacio bajo el header */
+.login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 90px);
+  padding: 32px 16px;
+}
+
+.login-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 440px;
+  padding: 40px 36px;
+  border: 1px solid var(--login-border);
+  border-radius: var(--login-radius-lg);
+  background:
+    radial-gradient(circle at 90% 0%, var(--login-highlight) 0, transparent 40%),
+    var(--login-card);
+  box-shadow: var(--login-shadow);
+  color: var(--login-text);
+}
+
+.login-header { text-align: center; }
+
+.login-title {
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+  color: var(--login-accent);
+}
+
+.login-subtitle {
+  margin: 0;
+  color: var(--login-muted);
+  line-height: 1.5;
+}
+
+/* Formulario */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.login-field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-field input {
+  padding: 12px 14px;
+  border: 2px solid var(--login-border);
+  border-radius: 10px;
+  background: #fff;
+  font: 15px var(--font-sans);
+  color: var(--login-text);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.login-field input:focus {
+  outline: 0;
+  border-color: var(--login-focus);
+  box-shadow: 0 0 0 3px var(--login-highlight);
+}
+
+.login-field input[aria-invalid="true"] { border-color: var(--login-error-text); }
+
+.login-error {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--login-error-bg);
+  color: var(--login-error-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.login-submit {
+  margin-top: 4px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--login-accent);
+  color: #fff;
+  font: 600 16px var(--font-sans);
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(122, 46, 31, 0.3);
+  transition: background 0.15s, transform 0.15s;
+}
+
+.login-submit:hover { background: var(--login-accent-hover); transform: translateY(-2px); }
+.login-submit:focus-visible { outline: 3px solid var(--login-focus); outline-offset: 2px; }
+
+/* Bloque de credenciales de prueba */
+.login-demo {
+  padding: 14px 16px;
+  border: 1px dashed var(--login-focus);
+  border-radius: var(--login-radius);
+  background: var(--login-highlight);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.login-demo p { margin: 0; }
+
+.login-demo__title {
+  font-weight: 700;
+  color: var(--login-accent);
+}
+
+.login-back {
+  align-self: center;
+  font-weight: 600;
+  color: var(--login-accent);
+}
+
+.login-back:hover,
+.login-back:focus-visible { text-decoration: underline; }
+
+/* Móvil */
+@media (max-width: 480px) {
+  .login { padding: 20px 12px; align-items: flex-start; }
+  .login-card { padding: 28px 20px; border-radius: var(--login-radius); }
+}

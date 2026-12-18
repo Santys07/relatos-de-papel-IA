@@ -18,8 +18,14 @@
 .nav a.nav-cart { display: inline-flex; align-items: center; }
 .nav-cart svg { display: block; }
 
+/* Botón de cerrar sesión: se ve como un enlace más del menú */
+.nav-logout { display: inline-flex; align-items: center; gap: 6px; padding: 6px 2px; border: 0; background: none;
+  color: var(--ink); font-family: inherit; font-size: inherit; font-weight: 500; cursor: pointer;
+  transition: color .15s; }
+.nav-logout:hover { color: var(--wine); }
+
 /* Foco visible al navegar con teclado */
-.nav a:focus-visible, .brand:focus-visible, .nav-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+.nav a:focus-visible, .brand:focus-visible, .nav-toggle:focus-visible, .nav-logout:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
 
 /* Botón del menú móvil (oculto en pantallas grandes) */
 .nav-toggle { display: none; background: transparent; border: 1px solid var(--line); border-radius: 10px;
@@ -35,5 +41,6 @@
   .nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding-top: 10px; }
   .nav.open { display: flex; }
   .nav a:not(.btn) { padding: 12px 4px; border-bottom: 1px solid var(--line); }
+  .nav-logout { padding: 12px 4px; border-bottom: 1px solid var(--line); }
   .nav a.active:not(.btn) { border-color: var(--line); border-left: 3px solid var(--gold); padding-left: 10px; }
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
-import { ShoppingCart } from "lucide-react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { LogOut, ShoppingCart } from "lucide-react";
+import { useAuth } from "../hooks/useAuth.js";
 import logo from "../assets/images/logo-relatos-de-papel.png";
 
 // private: true   → solo se muestra si el usuario inició sesión
@@ -15,8 +16,15 @@ export default function Header() {
     const [open, setOpen] = useState(false);
     const { pathname } = useLocation();
 
-    // TEMPORAL: cambia esto por la sesión real cuando exista (por ejemplo, const { user } = useAuth();)
-    const isLoggedIn = false;
+    const navigate = useNavigate();
+    const { usuario, logout } = useAuth();
+    const isLoggedIn = Boolean(usuario);
+
+    function handleLogout() {
+        logout();
+        setOpen(false);
+        navigate("/home", { replace: true });
+    }
 
     const visibleLinks = NAV_LINKS.filter((link) => {
         if (link.private) return isLoggedIn;
@@ -51,6 +59,12 @@ export default function Header() {
                         {label}
                     </NavLink>
                 ))}
+                {isLoggedIn && (
+                    <button type="button" className="nav-logout" onClick={handleLogout}>
+                        <LogOut size={18} aria-hidden="true" />
+                        Cerrar sesión
+                    </button>
+                )}
                 <NavLink to="/checkout" className="nav-cart" aria-label="Carrito" title="Carrito" end>
                     <ShoppingCart size={24} aria-hidden="true" />
                 </NavLink>
