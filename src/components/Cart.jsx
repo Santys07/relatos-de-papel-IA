@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
-import { ShoppingCart } from "lucide-react";
+import { ShoppingCart, X } from "lucide-react";
 import { CartContext } from "../context/cartContextObject.js";
 
 export default function Cart() {
@@ -26,7 +26,9 @@ export default function Cart() {
                   <strong>{i.title}</strong>
                   <small>{i.qty} × ${i.price.toFixed(2)}</small>
                 </div>
-                <button type="button" className="remove" aria-label={`Eliminar ${i.title} del carrito`} onClick={() => removeFromCart(i.id)}>✕</button>
+                <button type="button" className="remove" aria-label={`Eliminar ${i.title} del carrito`} onClick={() => removeFromCart(i.id)}>
+                  <X size={16} strokeWidth={2.5} aria-hidden="true" />
+                </button>
               </li>
             ))}
           </ul>
