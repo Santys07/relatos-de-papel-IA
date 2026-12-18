@@ -18,14 +18,32 @@
 .nav a.nav-cart { display: inline-flex; align-items: center; }
 .nav-cart svg { display: block; }
 
-/* Botón de cerrar sesión: se ve como un enlace más del menú */
-.nav-logout { display: inline-flex; align-items: center; gap: 6px; padding: 6px 2px; border: 0; background: none;
-  color: var(--ink); font-family: inherit; font-size: inherit; font-weight: 500; cursor: pointer;
-  transition: color .15s; }
-.nav-logout:hover { color: var(--wine); }
+/* Desplegable "Mi perfil" */
+.nav-dropdown { position: relative; }
+.nav-dropdown-toggle { display: inline-flex; align-items: center; gap: 4px; padding: 6px 2px; border: 0;
+  border-bottom: 2px solid transparent; background: none; color: var(--ink); font-family: inherit; font-size: inherit;
+  font-weight: 500; cursor: pointer; transition: color .15s, border-color .15s; }
+.nav-dropdown-toggle:hover { color: var(--wine); }
+.nav-dropdown-toggle.active { border-color: var(--gold); color: var(--wine); }
+.nav-dropdown-chevron { transition: transform .2s; }
+.nav-dropdown-toggle[aria-expanded="true"] .nav-dropdown-chevron { transform: rotate(180deg); }
+
+.nav-dropdown-menu { position: absolute; top: calc(100% + 10px); right: 0; min-width: 200px; margin: 0; padding: 6px;
+  list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: var(--shadow); animation: dropdownIn .15s ease; }
+@keyframes dropdownIn { from { opacity: 0; transform: translateY(-6px); } }
+
+/* Opciones del desplegable (enlaces y botón de cerrar sesión) */
+.nav .nav-dropdown-menu a, .nav-logout { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px;
+  border: 0; border-radius: 8px; background: none; color: var(--ink); font-family: inherit; font-size: inherit;
+  font-weight: 500; text-align: left; cursor: pointer; }
+.nav .nav-dropdown-menu a:hover, .nav-logout:hover { background: var(--paper-2); color: var(--wine); }
+.nav .nav-dropdown-menu a.active { background: var(--gold-soft); color: var(--wine); }
+.nav-dropdown-menu li:last-child { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line); }
+.nav-logout { color: var(--wine); }
 
 /* Foco visible al navegar con teclado */
-.nav a:focus-visible, .brand:focus-visible, .nav-toggle:focus-visible, .nav-logout:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+.nav a:focus-visible, .brand:focus-visible, .nav-toggle:focus-visible, .nav-logout:focus-visible, .nav-dropdown-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
 
 /* Botón del menú móvil (oculto en pantallas grandes) */
 .nav-toggle { display: none; background: transparent; border: 1px solid var(--line); border-radius: 10px;
@@ -41,6 +59,11 @@
   .nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding-top: 10px; }
   .nav.open { display: flex; }
   .nav a:not(.btn) { padding: 12px 4px; border-bottom: 1px solid var(--line); }
-  .nav-logout { padding: 12px 4px; border-bottom: 1px solid var(--line); }
+  .nav-dropdown-toggle { width: 100%; justify-content: space-between; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+  .nav-dropdown-toggle.active { border-color: var(--line); }
+  /* En móvil el submenú se abre debajo, dentro de la lista, en vez de flotar */
+  .nav-dropdown-menu { position: static; box-shadow: none; border: 0; border-radius: 0; padding: 4px 0 4px 14px;
+    background: transparent; animation: none; }
+  .nav-dropdown-menu li:last-child { border-top: 0; margin-top: 0; padding-top: 0; }
   .nav a.active:not(.btn) { border-color: var(--line); border-left: 3px solid var(--gold); padding-left: 10px; }
 }

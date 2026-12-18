@@ -1,0 +1,64 @@
+/* src/styles/order-history.css
+   Vista de historial de pedidos ("/profile/historial").
+   Usa las variables de :root definidas en src/index.css. */
+
+.order-history { max-width: 820px; }
+.order-history__header { margin-bottom: 24px; }
+.order-history__header p { margin: 0; }
+
+.order-history__empty p { margin: 0 0 20px; font-size: 1.1rem; color: var(--ink); }
+
+.order-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+
+.order-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 22px;
+}
+
+.order-card__top,
+.order-card__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.order-card__id { margin: 0; font: 700 1.05rem var(--font-serif); }
+.order-card__date { font-size: 14px; }
+
+.order-card__items {
+  list-style: none;
+  margin: 14px 0;
+  padding: 12px 0;
+  border-top: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--line);
+  display: grid;
+  gap: 6px;
+}
+.order-card__items li::before { content: "📖 "; }
+
+.order-card__total { font-size: 1.15rem; color: var(--wine); }
+
+/* ---------- Indicador de estado ---------- */
+.order-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid currentColor;
+}
+.status--delivered  { color: var(--ok); background: #e3f1e8; }
+.status--shipping   { color: #1d5f8a; background: #e2eef7; }
+.status--processing { color: #8a5a00; background: var(--gold-soft); }
+.status--cancelled  { color: #8a1f1f; background: #fbe6e2; }
+
+@media (max-width: 480px) {
+  .order-card { padding: 16px; }
+}

@@ -1,16 +1,20 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
+import { useAuth } from "../hooks/useAuth.js";
 import logo from "../assets/images/logo-relatos-de-papel.png";
 import "../styles/footer.css";
 
+// private: solo se muestra si el usuario inició sesión
 const FOOTER_LINKS = [
     { to: "/home", label: "Tienda" },
     { to: "/checkout", label: "Carrito" },
-    { to: "/profile", label: "Mi perfil" },
+    { to: "/profile", label: "Mi perfil", private: true },
 ];
 
 export default function Footer() {
     const year = new Date().getFullYear();
+    const { usuario } = useAuth();
+    const visibleLinks = FOOTER_LINKS.filter((link) => !link.private || usuario);
 
     return (
         <footer className="footer">
@@ -25,7 +29,7 @@ export default function Footer() {
                 <nav className="footer-col" aria-label="Enlaces del pie de página">
                     <h2>Explora</h2>
                     <ul>
-                        {FOOTER_LINKS.map(({ to, label }) => (
+                        {visibleLinks.map(({ to, label }) => (
                             <li key={to}>
                                 <Link to={to}>{label}</Link>
                             </li>
