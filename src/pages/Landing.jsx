@@ -22,7 +22,7 @@ import {
 import { books } from "../data/books.js";
 import "../styles/landing.css";
 
-const STORE_PATH = "/inicio";
+const STORE_PATH = "/home";
 const LOGIN_PATH = "/login";
 
 const FEATURED_COUNT = 4;
