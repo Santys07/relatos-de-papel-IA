@@ -11,11 +11,11 @@ export const users = [
   },
   {
     id: 2,
-    name: "Ana Torres",
-    email: "ana@relatos.com",
+    name: "Natalia Monsalve",
+    email: "natalia@relatos.com",
     password: "1234",
-    phone: "+34 600 111 222",
-    address: "Calle Mayor 12, Madrid",
+    phone: "+57 301 123 456",
+    address: "Calle 112 # 21-34, Barranquilla",
     memberSince: "2025-01-10",
   },
 ];
