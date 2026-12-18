@@ -1,0 +1,68 @@
+/* src/styles/settings.css
+   Vista de configuración ("/profile/configuracion").
+   Usa las variables de :root definidas en src/index.css. */
+
+.settings { max-width: 820px; }
+.settings__header { margin-bottom: 24px; }
+.settings__header p { margin: 0; }
+
+.settings-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px 26px;
+}
+
+.settings-card__profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed var(--line);
+}
+.settings-card__profile p { margin: 2px 0 0; word-break: break-word; }
+.settings-card__name { margin: 0; font: 700 1.3rem var(--font-serif); }
+
+.settings-avatar {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--wine);
+  color: #fff;
+  font: 700 1.4rem var(--font-serif);
+}
+
+.settings-fields {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 28px;
+}
+
+.settings-field {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.settings-field dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.settings-field dt svg { color: var(--wine); }
+.settings-field dd { margin: 0; color: var(--ink); font-size: 1rem; word-break: break-word; }
+
+@media (max-width: 600px) {
+  .settings-card { padding: 18px 16px; }
+  .settings-fields { grid-template-columns: 1fr; }
+}
