@@ -1,5 +1,3 @@
-// src/hooks/useBookSearch.js
-// Custom hook: carga el catálogo (simulando una petición al back-end) y lo filtra por título.
 import { useState, useEffect } from "react";
 import { fetchBooks } from "../data/books.js";
 

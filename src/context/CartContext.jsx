@@ -15,7 +15,6 @@ function cargarCarrito() {
 export function CartProvider({ children }) {
   const [items, setItems] = useState(cargarCarrito);
 
-  // useEffect: cada vez que cambia el carrito, lo guardamos en localStorage
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   }, [items]);
