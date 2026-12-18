@@ -107,7 +107,6 @@
 .landing-footer__title { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 10px; }
 .landing-footer p { margin: 0 0 24px; color: var(--muted); }
 .landing-footer .btn-row { justify-content: center; }
-.landing-footer__copy { display: block; margin-top: 40px; color: var(--muted); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {

@@ -47,8 +47,8 @@ export default function Landing() {
       {/* 5. Destacados */}
       <FeaturedBooks books={featured} />
 
-      {/* 6. Pie con llamada a la acción */}
-      <footer className="landing-footer">
+      {/* 6. Llamada a la acción final (el pie general lo pone Layout) */}
+      <section className="landing-footer">
         <h2 className="landing-footer__title">Tu próxima historia te está esperando</h2>
         <p>Entra a la tienda y descubre todo el catálogo de Relatos de papel.</p>
         <div className="btn-row">
@@ -59,10 +59,7 @@ export default function Landing() {
             Iniciar sesión
           </button>
         </div>
-        <small className="landing-footer__copy">
-          © {new Date().getFullYear()} Relatos de papel
-        </small>
-      </footer>
+      </section>
     </div>
   );
 }

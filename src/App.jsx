@@ -13,11 +13,9 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 export default function App() {
   return (
     <Routes>
-      {/* Landing: solo presentación, sin cabecera ni menú */}
-      <Route path="/" element={<Landing />} />
-
       <Route element={<Layout />}>
         {/* Públicas */}
+        <Route path="/" element={<Landing />} />
         <Route path="/home" element={<Home />} />
         <Route path="/book/:id" element={<BookDetail />} />
         <Route path="/login" element={<Login />} />
