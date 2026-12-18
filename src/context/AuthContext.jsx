@@ -13,7 +13,8 @@ export function AuthProvider({ children }) {
     );
     if (!encontrado) return false;
     // No guardamos la contraseña en la sesión
-    const { password: _omit, ...datosPublicos } = encontrado;
+    const datosPublicos = { ...encontrado };
+    delete datosPublicos.password;
     setUsuario(datosPublicos);
     return true;
   }

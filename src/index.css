@@ -96,8 +96,9 @@ code { background: var(--paper-2); padding: 2px 6px; border-radius: 6px; }
 .search-count { font-size: 13px; color: var(--muted); }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 22px; }
-.card { background: var(--card); border-radius: var(--radius); padding: 12px; border: 1px solid var(--line); cursor: pointer;
+.card { display: block; color: inherit; background: var(--card); border-radius: var(--radius); padding: 12px; border: 1px solid var(--line); cursor: pointer;
   transition: transform .2s, box-shadow .2s; animation: fadeUp .4s ease both; }
+.card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .card:hover, .card:focus { transform: translateY(-6px) rotate(-.5deg); box-shadow: var(--shadow); outline: 0; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } }
 .card-body h3 { font-size: 16px; margin: 10px 0 2px; }

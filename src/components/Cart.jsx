@@ -23,7 +23,7 @@ export default function Cart() {
                   <strong>{i.title}</strong>
                   <small>{i.qty} × ${i.price.toFixed(2)}</small>
                 </div>
-                <button className="remove" onClick={() => removeFromCart(i.id)}>✕</button>
+                <button type="button" className="remove" aria-label={`Eliminar ${i.title} del carrito`} onClick={() => removeFromCart(i.id)}>✕</button>
               </li>
             ))}
           </ul>

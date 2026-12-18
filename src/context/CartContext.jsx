@@ -1,9 +1,24 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CartContext } from "./cartContextObject.js";
 
+const STORAGE_KEY = "relatos-carrito";
+
+// Lee el carrito guardado (si existe) para no perderlo al recargar la página
+function cargarCarrito() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) ?? [];
+  } catch {
+    return [];
+  }
+}
+
 export function CartProvider({ children }) {
-  
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useState(cargarCarrito);
+
+  // useEffect: cada vez que cambia el carrito, lo guardamos en localStorage
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  }, [items]);
 
   
   function addToCart(book) {

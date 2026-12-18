@@ -33,7 +33,7 @@ export default function Landing() {
   return (
     <div className="landing">
       {/* 1. Hero */}
-      <HeroSection books={featured.slice(0, HERO_COVERS)} onExplore={goToStore} />
+      <HeroSection books={featured.slice(0, HERO_COVERS)} onExplore={goToStore} onLogin={goToLogin} />
 
       {/* 2. Ventajas */}
       <AdvantagesSection />
@@ -54,6 +54,9 @@ export default function Landing() {
         <div className="btn-row">
           <button type="button" className="btn btn-primary btn-lg" onClick={goToStore}>
             Ir a la tienda <ArrowRight size={18} aria-hidden="true" />
+          </button>
+          <button type="button" className="btn btn-ghost btn-lg" onClick={goToLogin}>
+            Iniciar sesión
           </button>
         </div>
         <small className="landing-footer__copy">

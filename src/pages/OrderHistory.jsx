@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { CheckCircle2, Clock, PackageOpen, Truck, XCircle } from "lucide-react";
 import { useAuth } from "../hooks/useAuth.js";
+import { formatPrice, formatoFecha, parseFecha } from "../utils/format.js";
 import { initialOrders } from "../data/orders.js";
 import "../styles/order-history.css";
 
@@ -15,20 +16,6 @@ const ESTADOS = {
   Cancelado: { className: "status--cancelled", Icon: XCircle },
 };
 const ESTADO_POR_DEFECTO = { className: "status--processing", Icon: Clock };
-
-const formatoFecha = new Intl.DateTimeFormat("es-ES", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-});
-
-// "2026-11-28" -> fecha local (evita el desfase de zona horaria de new Date("YYYY-MM-DD"))
-function parseFecha(iso) {
-  const [y, m, d] = iso.split("-").map(Number);
-  return new Date(y, m - 1, d);
-}
-
-const formatPrice = (value) => `$${value.toFixed(2)}`;
 
 export default function OrderHistory() {
   const { usuario } = useAuth();

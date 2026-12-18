@@ -3,19 +3,8 @@
 import { Navigate } from "react-router-dom";
 import { CalendarDays, Mail, MapPin, Phone, User } from "lucide-react";
 import { useAuth } from "../hooks/useAuth.js";
+import { formatoFecha, parseFecha } from "../utils/format.js";
 import "../styles/settings.css";
-
-const formatoFecha = new Intl.DateTimeFormat("es-ES", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-});
-
-// "2024-03-15" -> fecha local (evita el desfase de zona horaria de new Date("YYYY-MM-DD"))
-function parseFecha(iso) {
-  const [y, m, d] = iso.split("-").map(Number);
-  return new Date(y, m - 1, d);
-}
 
 // "Natalia Monsalve" -> "NM"
 function iniciales(nombre = "") {

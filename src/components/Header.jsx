@@ -37,11 +37,14 @@ export default function Header() {
 
     const visibleLinks = NAV_LINKS.filter((link) => !link.guestOnly || !isLoggedIn);
 
-    // Cierra los menús al cambiar de ruta
-    useEffect(() => {
+    // Cierra los menús al cambiar de ruta (ajuste de estado durante el render,
+    // patrón recomendado por React en lugar de un useEffect)
+    const [lastPath, setLastPath] = useState(pathname);
+    if (pathname !== lastPath) {
+        setLastPath(pathname);
         setOpen(false);
         setProfileOpen(false);
-    }, [pathname]);
+    }
 
     // Cierra el desplegable al hacer clic fuera o al pulsar Escape
     useEffect(() => {

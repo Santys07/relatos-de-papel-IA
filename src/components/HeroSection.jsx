@@ -1,6 +1,6 @@
 import { ArrowRight, BookOpen } from "lucide-react";
 
-export default function HeroSection({ books, onExplore }) {
+export default function HeroSection({ books, onExplore, onLogin }) {
   return (
     <section className="landing-hero">
       <div>
@@ -17,6 +17,9 @@ export default function HeroSection({ books, onExplore }) {
         <div className="btn-row">
           <button type="button" className="btn btn-primary btn-lg" onClick={onExplore}>
             Explorar libros <ArrowRight size={18} aria-hidden="true" />
+          </button>
+          <button type="button" className="btn btn-ghost btn-lg" onClick={onLogin}>
+            Iniciar sesión
           </button>
         </div>
       </div>

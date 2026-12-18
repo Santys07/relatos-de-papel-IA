@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { getBookById } from "../data/books.js";
 import { useContext } from "react";
 import { CartContext } from "../context/cartContextObject.js";
@@ -9,12 +9,17 @@ export default function BookDetail() {
   const { addToCart } = useContext(CartContext);
   const book = getBookById(id);
   if (!book) {
-    return <h1>Libro no encontrado</h1>;
+    return (
+      <main className="app-main notfound">
+        <h1>Libro no encontrado</h1>
+        <Link to="/home">Volver a la tienda</Link>
+      </main>
+    );
   }
 
 
   return (
-    <div className="with-cart">
+    <div className="app-main with-cart">
       <section>
         <div className="detail">
 

@@ -12,7 +12,7 @@ export default function PromoSection({ onAction }) {
         20 % de descuento en tu primera compra
       </h2>
       <p className="landing-promo__text">
-        Regístrate y estrena tu biblioteca con un precio especial. Promoción válida por tiempo limitado.
+        Estrena tu biblioteca con un precio especial. Promoción válida por tiempo limitado.
       </p>
       <button type="button" className="btn btn-light btn-lg" onClick={onAction}>
         Aprovechar oferta <ArrowRight size={18} aria-hidden="true" />

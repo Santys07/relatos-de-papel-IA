@@ -8,14 +8,14 @@ export default function Home() {
   const { results, loading } = useBookSearch(query);
 
   return (
-    <div className="with-cart">
+    <div className="app-main with-cart">
       <section>
         <h1>Catálogo</h1>
         <div className="search">
 
           <span className="search-icon">🔍</span>
 
-          <input type="search" placeholder="Busca por título..."
+          <input type="search" aria-label="Buscar libros por título" placeholder="Busca por título..."
             value={query} onChange={(e) => setQuery(e.target.value)} />
         </div>
         {loading && <p>Cargando...</p>}
